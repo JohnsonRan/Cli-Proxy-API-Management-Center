@@ -3,6 +3,9 @@ import { apiClient } from '@/services/api/client';
 import { providersApi } from '@/services/api/providers';
 import { normalizeProviderGroups } from '@/services/api/transformers';
 import type { OpenAIProviderConfig } from '@/types';
+import { mockConditionalProviderWrites } from './helpers/conditionalProviderWrites';
+
+mockConditionalProviderWrites();
 
 const originalGet = apiClient.get;
 const originalPut = apiClient.put;
