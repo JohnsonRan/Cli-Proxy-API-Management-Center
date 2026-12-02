@@ -12,6 +12,9 @@ import {
   type UseConnectivityTestArgs,
 } from '@/features/providers/sheets/forms/useConnectivityTest';
 import type { OpenAIProviderConfig } from '@/types';
+import { mockConditionalProviderWrites } from './helpers/conditionalProviderWrites';
+
+mockConditionalProviderWrites();
 
 function captureHook<T>(hook: () => T): T {
   let result: T;
