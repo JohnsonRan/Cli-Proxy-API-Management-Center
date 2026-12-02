@@ -15,6 +15,9 @@ import type { ProviderBrand, ProviderEntryFormInput } from '@/features/providers
 import { buildOpenAIConfig } from '@/features/providers/useProviderWorkbench';
 import en from '@/i18n/locales/en.json';
 import type { OpenAIProviderConfig } from '@/types';
+import { mockConditionalProviderWrites } from './helpers/conditionalProviderWrites';
+
+mockConditionalProviderWrites();
 
 const i18n = createInstance();
 await i18n.init({ lng: 'en', resources: { en: { translation: en } } });
