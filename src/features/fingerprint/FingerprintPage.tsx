@@ -7,8 +7,8 @@ import { Select } from '@/components/ui/Select';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { ToggleSwitch } from '@/components/ui/ToggleSwitch';
 import { AutocompleteInput } from '@/components/ui/AutocompleteInput';
-import { useApiKeysForModels } from '@/hooks/useApiKeysForModels';
-import { useAuthStore, useModelsStore } from '@/stores';
+import { apiClient } from '@/services/api/client';
+import { useAuthStore, useConfigStore, useModelsStore } from '@/stores';
 import {
   fingerprintApi,
   type FingerprintApiFormat,
@@ -17,6 +17,7 @@ import {
 } from '@/services/api/fingerprint';
 import { maskApiKey } from '@/utils/format';
 import { getErrorMessage } from '@/utils/helpers';
+import { loadFingerprintApiKeys } from './apiKeys';
 import styles from './FingerprintPage.module.scss';
 
 const API_FORMATS: FingerprintApiFormat[] = ['responses', 'chat_completions', 'messages'];
@@ -96,9 +97,10 @@ export function FingerprintPage() {
   const apiBase = useAuthStore((state) => state.apiBase);
   const models = useModelsStore((state) => state.models);
   const fetchModels = useModelsStore((state) => state.fetchModels);
-  const resolveApiKeys = useApiKeysForModels();
+  const configuredApiKeys = useConfigStore((state) => state.config?.apiKeys);
+  const connectionRevision = apiClient.getConnectionRevision();
 
-  const [apiKeys, setApiKeys] = useState<string[]>([]);
+  const [keyList, setKeyList] = useState<{ revision: number; keys: string[] } | null>(null);
   const [model, setModel] = useState('');
   const [apiKey, setApiKey] = useState('');
   const [apiFormat, setApiFormat] = useState<FingerprintApiFormat>('responses');
@@ -112,30 +114,33 @@ export function FingerprintPage() {
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    if (connectionStatus !== 'connected' || !apiBase) return;
+    const isCurrent = () => connectionRevision === apiClient.getConnectionRevision();
+    if (connectionStatus !== 'connected' || !apiBase || !isCurrent()) return;
     let cancelled = false;
-    void (async () => {
-      const keys = await resolveApiKeys();
-      if (cancelled) return;
-      setApiKeys(keys);
-      try {
-        await fetchModels(apiBase, keys[0]);
-      } catch {
-        // The model field still accepts a typed name.
+    void fetchModels(apiBase, async () => {
+      const keys = await loadFingerprintApiKeys(configuredApiKeys);
+      if (cancelled || !isCurrent()) {
+        throw new DOMException('The key lookup was superseded.', 'AbortError');
       }
-    })();
+      setKeyList({ revision: connectionRevision, keys });
+      return keys[0];
+    }).catch(() => {
+      // The model field still accepts a typed name.
+    });
     return () => {
       cancelled = true;
     };
-  }, [connectionStatus, apiBase, resolveApiKeys, fetchModels]);
+  }, [connectionStatus, apiBase, connectionRevision, configuredApiKeys, fetchModels]);
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
   const modelOptions = useMemo(() => models.map((item) => item.name), [models]);
+  const apiKeys = keyList?.revision === connectionRevision ? keyList.keys : undefined;
+  const selectedApiKey = apiKeys?.includes(apiKey) ? apiKey : '';
   const keyOptions = useMemo(
     () => [
       { value: '', label: t('fingerprint.api_key_default') },
-      ...apiKeys.map((key) => ({ value: key, label: maskApiKey(key) })),
+      ...(apiKeys ?? []).map((key) => ({ value: key, label: maskApiKey(key) })),
     ],
     [apiKeys, t]
   );
@@ -146,7 +151,7 @@ export function FingerprintPage() {
 
   const run = async () => {
     const name = model.trim();
-    if (!name || running) return;
+    if (!name || running || connectionRevision !== apiClient.getConnectionRevision()) return;
     const controller = new AbortController();
     abortRef.current = controller;
     setRunning(true);
@@ -159,7 +164,7 @@ export function FingerprintPage() {
         {
           model: name,
           api: apiFormat,
-          api_key: apiKey || undefined,
+          api_key: selectedApiKey || undefined,
           effort: effort.trim() || undefined,
           no_stream: !stream,
         },
@@ -233,7 +238,7 @@ export function FingerprintPage() {
             <label htmlFor="fingerprint-api-key">{t('fingerprint.api_key')}</label>
             <Select
               id="fingerprint-api-key"
-              value={apiKey}
+              value={selectedApiKey}
               options={keyOptions}
               onChange={setApiKey}
               disabled={running}
