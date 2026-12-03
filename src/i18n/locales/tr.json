@@ -1,4 +1,12 @@
 {
+  "recovery": {
+    "sign_in": "Yeniden oturum aç",
+    "sign_in_required": "Oturum açmak gerekiyor",
+    "expired_sign_in_required": "Süre doldu; yeniden oturum açın",
+    "wrongCallback": "Bu oturum açma denemesinin geri çağrı adresini yapıştırın.",
+    "sign_in_hint": "Aynı hesapla burada oturum açın. Başka bir makinede veya istemcide oturum açmak bu proxy’yi güncellemez.",
+    "signed_in": "Yeniden oturum açıldı"
+  },
   "common": {
     "login": "Giriş",
     "logout": "Çıkış",
@@ -130,7 +138,7 @@
     "auth_files": "Kimlik Dosyaları ve Kimlik Bilgileri",
     "oauth": "OAuth Yetkilendirmesi",
     "routing": "Öncelik katmanları ve yük devretme",
-    "quota_management": "API Anahtarları ve Sınırlar",
+    "quota_management": "OAuth Kimlik Bilgisi Kotaları",
     "plugins": "Kurulum, güncelleme ve yapılandırma",
     "logs": "İstek İzleme",
     "config_management": "Ağ Geçidi Yapılandırması",
@@ -287,7 +295,7 @@
     "manual_refresh_requested": "“{{name}}” için Kimlik Bilgisi Yenilemesi İstendi",
     "manual_refresh_failed": "“{{name}}” için Kimlik Bilgisi Yenilemesi İstenemedi: {{message}}",
     "delete_button": "Sil",
-    "delete_confirm": "Dosyayı Silmek İstediğinden Emin Misin",
+    "delete_confirm": "\"{{name}}\" Silinsin mi? Bu İşlem Geri Alınamaz.",
     "delete_all_confirm": "Tüm Kimlik Dosyalarını Silmek İstediğinden Emin Misin? Bu İşlem Geri Alınamaz!",
     "delete_filtered_confirm": "Tüm {{type}} Kimlik Dosyalarını Silmek İstediğinden Emin Misin? Bu İşlem Geri Alınamaz!",
     "delete_problem_button": "Sorunlu Dosyaları Sil",
@@ -363,6 +371,7 @@
     "status_disabled_success": "“{{name}}” Devre Dışı Bırakıldı",
     "batch_status_success": "{{count}} Dosya Başarıyla Güncellendi",
     "batch_status_partial": "{{success}} Güncellendi, {{failed}} Başarısız",
+    "batch_delete_result": "Silinen: {{success}}. Silinmeyen: {{failed}}.",
     "batch_delete_title": "Seçili Dosyaları Sil",
     "batch_delete_confirm": "{{count}} Dosyayı Silmek İstediğinden Emin Misin?",
     "batch_selected": "{{count}} Seçili",
@@ -446,10 +455,11 @@
     "plan_ultra_lite": "Ultra Lite"
   },
   "antigravity_quota": {
+    "verify_account": "Devam etmek için hesabınızı doğrulayın.",
     "title": "Antigravity Kotası",
     "empty_title": "Antigravity Kimlik Dosyası Yok",
     "empty_desc": "Kalan Kotayı Görmek için Bir Antigravity Kimlik Bilgisi Yükle.",
-    "idle": "Kotayı Yenilemek için Buraya Tıkla",
+    "idle": "Kotayı Sorgula",
     "loading": "Kota Yükleniyor...",
     "load_failed": "Kota Yüklenemedi: {{message}}",
     "missing_auth_index": "Kimlik Dosyasında auth_index Eksik",
@@ -477,7 +487,7 @@
   "plugin_quota": {
     "empty_title": "Eklenti Kimlik Dosyası Yok",
     "empty_desc": "Kalan Kotayı Görmek için Bir Eklenti Hesabı Bağla.",
-    "idle": "Kotayı Yenilemek için Buraya Tıkla",
+    "idle": "Kotayı Sorgula",
     "loading": "Kota Yükleniyor...",
     "load_failed": "Kota Yüklenemedi: {{message}}",
     "missing_auth_index": "Kimlik Dosyasında auth_index Eksik",
@@ -491,7 +501,7 @@
     "title": "Claude Kotası",
     "empty_title": "Claude OAuth Dosyası Yok",
     "empty_desc": "Kotayı Görmek için Claude OAuth ile Giriş Yap.",
-    "idle": "Kotayı Yenilemek için Buraya Tıkla",
+    "idle": "Kotayı Sorgula",
     "loading": "Kota Yükleniyor...",
     "load_failed": "Kota Yüklenemedi: {{message}}",
     "missing_auth_index": "Kimlik Dosyasında auth_index Eksik",
@@ -531,7 +541,7 @@
     "title": "Codex Kotası",
     "empty_title": "Codex Kimlik Dosyası Yok",
     "empty_desc": "Kotayı Görmek için Bir Codex Kimlik Bilgisi Yükle.",
-    "idle": "Kotayı Yenilemek için Buraya Tıkla",
+    "idle": "Kotayı Sorgula",
     "loading": "Kota Yükleniyor...",
     "load_failed": "Kota Yüklenemedi: {{message}}",
     "missing_auth_index": "Kimlik Dosyasında auth_index Eksik",
@@ -555,14 +565,17 @@
     "credit_unlimited": "Sınırsız",
     "reset_credits_label": "Elle Sıfırlamalar",
     "reset_credits_expiry_label": "Elle Sıfırlama Bitişi ({{timezone}})",
+    "reset_credit_select": "Manuel sıfırlama seçin",
+    "reset_credit_hint": "Seçilen manuel sıfırlama, “{{name}}” için Codex kotasını sıfırlamak üzere kullanılır. Sona erme saatleri yereldir.",
+    "reset_credit_unavailable": "Bu manuel sıfırlama artık kullanılamıyor. Yeniden denemeden önce kotayı yenileyin.",
     "reset_credit_number": "Sıfırlama {{index}}",
     "reset_credits_expiry_failed": "Elle Sıfırlama Bitişi Yüklenemedi: {{message}}",
     "reset_credits_invalid_payload": "Geçersiz Elle Sıfırlama Bitiş Yanıtı",
     "reset_button": "Kotayı Sıfırla",
     "reset_confirm_title": "Codex Kotasını Sıfırla",
-    "reset_confirm_message": "“{{name}}” için Codex Kotasını Sıfırlamak üzere 1 Elle Sıfırlama Tüketilir. Devam Edilsin Mi?",
     "reset_confirm_button": "Kotayı Sıfırla",
     "reset_not_confirmed": "Kota Sıfırlaması Onaylanmadı. Yeniden Denemeden Önce Kotayı Yenile.",
+    "reset_refresh_failed": "Kota sıfırlandı ancak güncel bakiye okunamadı. Kotayı yenileyin; bir sıfırlama hakkı daha kullanmayın.",
     "reset_cooldown_failed": "Kota Sıfırlandı ama Ağ Geçidi Soğuması Temizlenemedi. Özgün Bağlantıda Kimlik Bilgisi Sayfasındaki Soğumayı Temizle Seçeneğini Kullan. Başka Bir Sıfırlama Kullanma.",
     "reset_success": "“{{name}}” için Codex Kotası Sıfırlandı",
     "reset_failed": "“{{name}}” için Codex Kotası Sıfırlanamadı: {{message}}",
@@ -615,7 +628,7 @@
     "stale_request": "Bağlantı veya Kimlik Bilgisi Değişti. Lütfen Yeniden Dene.",
     "empty_data": "Devin Kullanılabilir Kota Verisi Döndürmedi.",
     "loading": "Devin Kotası Sorgulanıyor…",
-    "idle": "Devin Kotasını Sormak için Tıkla",
+    "idle": "Kotayı Sorgula",
     "load_failed": "Kota Sorgulanamadı: {{message}}",
     "empty_title": "Devin Kimlik Bilgisi Yok",
     "empty_desc": "Kotayı Sormak için Bir Devin Kimlik Dosyası Yükle veya Arka Uç CLI ile Giriş Yap."
@@ -624,18 +637,18 @@
     "title": "GitHub Copilot Kotası",
     "empty_title": "GitHub Copilot Kimlik Bilgisi Yok",
     "empty_desc": "Kotayı Sormak için GitHub Copilot OAuth ile Giriş Yap veya Bir GitHub Copilot Kimlik Dosyası Yükle.",
-    "idle": "GitHub Copilot Kotasını Sormak için Tıkla",
+    "idle": "Kotayı Sorgula",
     "loading": "GitHub Copilot Kotası Sorgulanıyor…",
     "load_failed": "Kota Sorgulanamadı: {{message}}",
     "remaining": "%{{percent}} Kaldı",
-    "premium": "Premium etkileşimler",
+    "premium": "Aylık kota",
     "unavailable": "Kota alınamadı. Copilot kimlik bilgilerini kontrol edip tekrar deneyin."
   },
   "meta_quota": {
     "title": "Muse (Meta) Kotası",
     "empty_title": "Muse Kimlik Bilgisi Yok",
     "empty_desc": "Kotayı Sormak için Muse OAuth ile Giriş Yap veya Bir Meta Kimlik Dosyası Yükle.",
-    "idle": "Muse Kotasını Sormak için Tıkla",
+    "idle": "Kotayı Sorgula",
     "loading": "Muse Kotası Sorgulanıyor…",
     "load_failed": "Kota Sorgulanamadı: {{message}}",
     "missing_auth_index": "Kimlik Dosyasında auth_index Eksik",
@@ -665,7 +678,7 @@
     "empty_desc": "Kalan Kotayı Görmek için Bir Kimi Kimlik Bilgisi Yükle.",
     "domain_unavailable": "Kimi Kimlik Bilgisinin Etki Alanı Okunamadı. İndirilebilir ve Geçerli Bir Kimlik Doğrulama Dosyası Gerekir.",
     "stale_request": "Bağlantı veya Kimlik Bilgisi Değişti. Lütfen Yeniden Dene.",
-    "idle": "Kotayı Yenilemek için Buraya Tıkla",
+    "idle": "Kotayı Sorgula",
     "loading": "Kota Yükleniyor...",
     "load_failed": "Kota Yüklenemedi: {{message}}",
     "missing_auth_index": "Kimlik Dosyasında auth_index Eksik",
@@ -682,7 +695,7 @@
     "title": "Grok Kotası",
     "empty_title": "xAI/Grok Kimlik Dosyası Yok",
     "empty_desc": "Grok Kotasını Görmek için xAI OAuth ile Giriş Yap.",
-    "idle": "Kotayı Yenilemek için Buraya Tıkla",
+    "idle": "Kotayı Sorgula",
     "loading": "Kota Yükleniyor...",
     "load_failed": "Kota Yüklenemedi: {{message}}",
     "missing_auth_index": "Kimlik Dosyasında auth_index Eksik",
@@ -1164,6 +1177,8 @@
     "visual_mode_save_blocked": "YAML Sözdizimi Düzeltilene Kadar Görsel Moddan Kaydedilemez",
     "source_changes_before_visual": "Görsel Moda Geçmeden Önce Kaydedilmemiş Kaynak Düzenlemelerini Kaydet veya At.",
     "precise_save_incomplete": "Kesin Kayıt Bitmedi. Bazı Değişiklikler Uygulanmış Olabilir. Taslağın Korundu. Kalan Sunucu Farklarını Görmek için Yeniden Kaydet.",
+    "unsafe_yaml_structure": "Görsel düzenleyici, diğer YAML ayarlarını etkilemeden {{path}} alanını değiştiremiyor. Taslağınız korundu. Bu değişikliği kaynak düzenleyicide yapın.",
+    "sensitive_word_comments": "{{path}} görsel modda kaydedilirse YAML yorumları silinir. Taslağınız korundu. Yorumları kaybetmeden gözden geçirip kaydetmek için kaynak düzenleyicisine geçin.",
     "concurrent_list_conflict": "Taslak Tabanından Sonra Sunucu Listesi {{path}} Değişti. Bu Değişikliklerin Üzerine Yazmamak için Kayıt Engellendi. Taslağın Korundu. Düzenlemelerini Not Et, Sonra Yapılandırmayı Yeniden Yükle ve Uzlaştır.",
     "precise_save_recovery_required": "Kayıt Sonucu Geri Okunamadı. Düzenleme Duraklatıldı. Taslak Tabanını Kurtarmak için Yeniden Kaydet veya Yapılandırmayı Yeniden Yükle.",
     "visual_mode_latest_yaml_invalid": "En Son Sunucu Yapılandırması Geçersiz YAML İçeriyor. Görsel Değişiklikleri Kaydetmeden Önce Kaynak Modda İncele: {{message}}",
@@ -1214,10 +1229,6 @@
         "discoveryAuthRequired": {
           "label": "Kimlik Doğrulama Gereksinimini Duyur",
           "hint": "Varsayılan Açık. Yalnızca Üst Veri Yayınlanır. Gerçek API Kimlik Doğrulamasını Değiştirmez."
-        },
-        "discoveryAdvertiseManagement": {
-          "label": "Yönetim Hizmetini Duyur",
-          "hint": "Varsayılan Kapalı. Yalnızca Yönetim Hizmetinin Var Olduğunu Duyurur. Uzak Erişim İzinlerini Değiştirmez."
         },
         "discoveryTitle": "Yerel Ağ Keşfi",
         "discoveryHint": "Çoklu Yayını Destekleyen Fiziksel Arayüzler ve Geri Döngü Olmayan Bir Dinleyici Gerekir. Docker Genellikle Host Ağı İster. Erişilebilirlik Garanti Değildir."
@@ -1344,6 +1355,37 @@
         "codexLiveMediaRelayICEServers": {
           "label": "ICE Sunucuları",
           "hint": "stun:, stuns:, turn: veya turns: URL'leri Kullanan İsteğe Bağlı STUN/TURN Sunucuları. TURN Kimlik Bilgileri JSON Yapılandırma API Değerinden Çıkarılır. Kimlik Bilgisini Parola Olarak Gir ve Gizlileri Ekran Görüntülerinden ve Günlüklerden Uzak Tut."
+        },
+        "routingSessionAffinityRebindOn": {
+          "label": "Hatada Oturumu Yeniden Bağla",
+          "hint": "Yalnızca Oturum Yakınlığı Açıkken Etkilidir. Her Hata (Varsayılan): Her Kimlik Bilgisi Hatası Oturumu Yedek Kimlik Bilgisine Taşır. Kota veya Kimlik Doğrulama Hataları: Geçici Hatalar Yalnızca O İsteği Devreder, Oturum Kendi Kimlik Bilgisinde Kalır; Kota, Kimlik Doğrulama ve Model Hataları Oturumu Taşır. Asla: Bağlı Oturum Başka Kimlik Bilgisine Geçmez, Bunun Yerine Hata Döndürülür.",
+          "any": "Her Hata",
+          "quota": "Kota veya Kimlik Doğrulama Hataları",
+          "never": "Asla"
+        },
+        "routingSessionAffinityRebindOnModels": {
+          "label": "Asla Yeniden Bağlanmayan Modeller",
+          "hint": "Listelenen Modeller Yeniden Bağlama Ayarından Bağımsız Olarak Her Zaman Asla Kuralını Kullanır. Eşleştirme Büyük/Küçük Harfi ve (high) Gibi Düşünme Eklerini Yok Sayar. Yalnızca Oturum Yakınlığı Açıkken Etkilidir."
+        },
+        "maxRequestBodyBytes": {
+          "label": "En Büyük İstek Gövdesi (Bayt)",
+          "hint": "Sunucunun Kabul Ettiği En Büyük Gelen İstek Gövdesi. 0, Negatif Sayı veya Boş Alan Sınırı Kapatır."
+        },
+        "tlsHandshakeTimeoutSeconds": {
+          "label": "Yukarı Akış TLS El Sıkışma Zaman Aşımı (Saniye)",
+          "hint": "Yalnızca Claude Code ve Codex/ChatGPT için Kullanılan Yerleşik Yukarı Akış TLS İstemcisinin TLS El Sıkışmasını Sınırlar. Bağlantı Kurma, Proxy CONNECT ve Kurulmuş Akışlar Etkilenmez. 0, Negatif Sayı veya Boş Alan Kapatır."
+        },
+        "sendKeepaliveBeforeFt": {
+          "label": "İlk Token Öncesi Canlı Tutma",
+          "hint": "İlk Token Beklenirken de SSE Kalp Atışı Gönder. Yalnızca Canlı Tutma Saniyesi 0'dan Büyükken Etkilidir."
+        },
+        "modelCatalogs": {
+          "title": "Model Kataloğu Kaynakları",
+          "hint": "Her Kaynak Bir http(s) URL'si veya Arka Uç Sunucusundaki Mutlak Dosya Yoludur. Varsayılan Kataloğu Kullanmak için Boş Bırak.",
+          "general": "Genel Katalog",
+          "codex": "Codex Kataloğu",
+          "devin": "Devin Kataloğu",
+          "placeholder": "Varsayılan"
         }
       },
       "search": {
@@ -1589,7 +1631,7 @@
       },
       "validation": {
         "invalid_server_id": "Tire içeren ve sıfır olmayan bir UUID girin.",
-        "invalid_oauth_error_rules": "{{channel}} için durum kodunu, eşleşmeleri ve eylemi kontrol edin.",
+        "invalid_oauth_error_rules": "“{{channel}}” kanalındaki {{number}} numaralı kuralın durum kodunu, eşleşmelerini ve eylemini kontrol edin.",
         "invalid_trusted_proxies": "Her Güvenilen Proxy Geçerli Bir IP Adresi veya CIDR Olmalıdır.",
         "invalid_discovery_service_type": "_name._tcp Kullan: Ad 1–15 Harf, Rakam veya Tire Olmalı. Başta veya Sonda Tire Olmamalı.",
         "validation_blocked": "Kaydetmeden Önce Doğrulama Hatalarını Düzelt",
@@ -1603,6 +1645,7 @@
         "integer_range_0_65535": "0 ile 65535 Arasında Bir Tam Sayı Gir",
         "port_range": "1 ile 65535 Arasında Geçerli Bir Bağlantı Noktası Gir",
         "integer": "Bir Tam Sayı Gir",
+        "unsafe_integer_use_source": "Bu Tam Sayı Görsel Düzenleyicinin Tam Olarak İşleyebileceği Aralığı Aşıyor. Bu Ayarı YAML Kaynak Modunda Düzenle.",
         "non_negative_integer": "Negatif Olmayan Bir Tam Sayı Gir",
         "integer_range_1_3600": "1 ile 3600 Arasında Bir Tam Sayı Gir",
         "payload_invalid_number": "Geçerli Bir Sayı Gir",
@@ -1612,7 +1655,8 @@
         "payload_replace_invalid_positions": "Seçili rolün tüm mesajlarını seçin veya pozitif tam sayılardan oluşan boş olmayan bir konum listesi girin. İkisini birden seçmeyin.",
         "payload_replace_invalid_paths": "En az bir boş olmayan JSON yolu girin. Yollar rol, all veya positions ile birlikte kullanılamaz.",
         "payload_replace_invalid_models": "Adı boş olmayan ve koşulları geçerli en az bir model ekleyin.",
-        "payload_replace_invalid_replacements": "En az bir geçerli değiştirme ekleyin. Düz metin kaynağı boş olamaz; düzenli ifadeler Go RE2 kullanır. Boş değiştirme metni eşleşmeyi siler."
+        "payload_replace_invalid_replacements": "En az bir geçerli değiştirme ekleyin. Düz metin kaynağı boş olamaz; düzenli ifadeler Go RE2 kullanır. Boş değiştirme metni eşleşmeyi siler.",
+        "invalid_catalog_source": "Bir http(s) URL'si veya Mutlak Dosya Yolu Gir"
       },
       "common": {
         "edit": "Düzenle",
@@ -1656,13 +1700,14 @@
     "hide_details": "Ayrıntıları Gizle"
   },
   "quota_management": {
+    "open_verification_link": "Doğrulama bağlantısını aç",
     "search_label": "Hesap Ara",
     "search_placeholder": "Dosya Adına veya E-postaya Göre Ara",
     "search_empty_title": "Eşleşen Hesap Yok",
     "search_empty_desc": "Başka Bir Dosya Adı veya E-posta Dene ya da Aramayı Temizle.",
     "search_clear": "Aramayı Temizle",
     "title": "Kota Yönetimi",
-    "refresh_all_credentials": "Tüm Kimlik Bilgilerini Yenile",
+    "refresh_page_quotas": "Bu Sayfadaki Kotaları Yenile",
     "sort_label": "Sırala",
     "sort_default": "Varsayılan",
     "sort_soonest": "En Yakın Toparlanma",
@@ -1670,7 +1715,7 @@
     "meta_loaded": "{{count}} Yüklendi",
     "meta_attention": "{{count}} İlgi Gerekiyor",
     "empty_title": "Kota Yeteneği Olan Kimlik Bilgisi Yok",
-    "empty_desc": "Kotasını Burada İzlemek için Bir Antigravity, Claude, Codex, xAI veya Kimi Kimlik Bilgisi Bağla.",
+    "empty_desc": "Kotasını Görmek için Kota Sorgulamayı Destekleyen Bir OAuth Kimlik Bilgisi Ekle.",
     "windows_title": "Kota Pencereleri",
     "windows_span_weekly": "İki Hafta",
     "windows_span_session": "Üç Gün",
@@ -1763,7 +1808,7 @@
     "strategy_weighted_round_robin_desc": "İstekler katman içinde ağırlığa göre bölünür.",
     "strategy_fill_first_desc": "Bir kimlik kullanılamaz olana kadar her şeyi alır, sonra sıradakine geçilir.",
     "affinity_label": "Oturum bağlılığı",
-    "affinity_desc": "Bir oturumun istekleri aynı kimliğe gider; kullanılamazsa otomatik olarak devredilir.",
+    "affinity_desc": "Bir oturumun istekleri aynı kimliğe gider. Bir hatada oturumun başka kimliğe taşınıp taşınmayacağı Yapılandırma Paneli'ndeki yeniden bağlama ayarına bağlıdır.",
     "retry_label": "Yük devretme",
     "request_retry": "Yeniden deneme turu",
     "request_retry_desc": "İlk turda tüm kimlikler başarısız olduktan sonraki ek turlar.",
@@ -1983,7 +2028,8 @@
     "clear_login_title": "Yerel Giriş Verisi",
     "clear_login_desc": "Yerel Olarak Kaydedilen Giriş Verisini Temizle ve Oturumu Kapat.",
     "clear_login_button": "Giriş Verisini Temizle",
-    "clear_login_confirm": "Yerel Giriş Verisi Temizlensin ve Oturum Şimdi Kapatılsın Mı?"
+    "clear_login_confirm": "Yerel Giriş Verisi Temizlensin ve Oturum Şimdi Kapatılsın Mı?",
+    "models_catalog_sources_link": "Katalog kaynakları"
   },
   "notification": {
     "trusted_proxies_restart_required": "Güvenilen Proxy Ayarları Kaydedildi. Uygulamak için Arka Ucu Yeniden Başlat.",
@@ -2009,8 +2055,8 @@
   },
   "language": {
     "switch": "Dil",
-    "chinese": "中文",
-    "chinese_tw": "Geleneksel Çince (Tayvan)",
+    "chinese": "简体中文",
+    "chinese_tw": "繁體中文（台灣）",
     "english": "English",
     "russian": "Русский",
     "vietnamese": "Tiếng Việt",
@@ -2127,7 +2173,9 @@
       "timeout": "Boşta kalma süresi (ör. 5m)",
       "maxIdle": "Sunucu başına en fazla boşta bağlantı",
       "invalidMaxIdle": "Boşta bağlantı sınırı güvenli bir tam sayı olmalıdır.",
-      "inheritHint": "Yalnızca bu anahtar için farklı olan alanları doldurun; boş alanlar bağlantı ayarlarını devralır.",
+      "empty": "Boş",
+      "valueSource": "{{field}}: değer kaynağı",
+      "inheritHint": "Devralınan alanlar bağlantı ayarlarını izler. Bu anahtara boş bir değer vermek veya özel bir değer belirlemek için ilgili seçeneği seçin.",
       "disableKey": "Bu anahtarı devre dışı bırak",
       "disableShort": "Kapalı"
     },
@@ -2233,7 +2281,6 @@
       "detailHint": "{{provider}} Protokole Göre Eşleşen API Anahtarı Yapılandırmalarına Yazılır. Bu Görünüm Onları Birlikte Yönetir.",
       "registerLink": "Buradan Kaydol",
       "registerNow": "Hemen Kaydol",
-      "kimiPromo": "Yeni Kullanıcılar İlk Başarılı Yüklemelerinin %10'u Değerinde API Kredisi Alır. Üst Sınır ¥1000. Teklif 30 Eylül'de Biter.",
       "dashboardLink": "Pano",
       "emptyRegisterHint": "Henüz Yapılandırma Yok.",
       "apiKeyHint": "Bu Anahtar Yalnızca Seçilen Grup/Protokol Yapılandırmasına Yazılır.",
@@ -2245,6 +2292,7 @@
       "usageInvalid": "Geçersiz Anahtar",
       "usageEmpty": "Uç Nokta Kullanım Verisi Döndürmedi.",
       "usageApiKeyRequired": "API Anahtarı Gerekli",
+      "ambiguousProtocols": "{{protocols}} için birden fazla grup eşleşiyor. Bu grupları ilgili sağlayıcı düzenleyicisinde düzenleyin.",
       "aggregationConflict": "Bu Gruplanmış Sağlayıcı Birden Fazla Arka Uç Yapılandırması veya OpenAI Anahtarı İçeriyor. Veri Kaybını Önlemek için Kaynak Yapılandırmada Düzenle.",
       "partialMutationWarning": "Bir veya Daha Fazla Protokol Güncellenmiş Olabilecekken İşlem Başarısız Oldu. En Son Yapılandırma Yeniden Yüklendi. Yeniden Denemeden Önce İncele.",
       "groupedKeysTitle": "Gruplanmış Anahtarlar",
@@ -2295,14 +2343,6 @@
         "openai": "OpenAI Uyumlu",
         "gemini": "Gemini",
         "codexResponses": "Codex API (Responses)"
-      },
-      "double11": {
-        "badge": "11.11 · Sınırlı süre",
-        "title": "{{provider}} 11.11 Yükleme Bonusu",
-        "description": "Kampanya süresince {{provider}} hesabınıza yükleme yapın, yükleme tutarının %{{percent}} kadarını ek kredi olarak kazanın.",
-        "bonus": "Yükleme bonusu",
-        "cta": "Hemen katıl",
-        "ctaAria": "Hemen katıl: {{provider}} 11.11 yükleme kampanyası (yeni sekmede açılır)"
       }
     },
     "status": {
@@ -2483,7 +2523,6 @@
       "custom": "Özel",
       "connect": "Bağla",
       "connected": "{{count}} bağlı",
-      "offer": "Fırsat",
       "onboardingTitle": "İlk yapay zekâ sağlayıcınızı bağlayın",
       "moreQuickConnect": "Diğer hızlı bağlantı ortakları"
     }
@@ -2543,6 +2582,7 @@
     "intro": "Bir Codex Kimlik Bilgisi Seç. Tarayıcıda Yetkilendirme Yaptıktan Sonra SIWC Bu Kimlik Bilgisine Bağlanır.",
     "target": "Kimlik Bilgisi",
     "active": "Aktif",
+    "invalid": "Geçersiz",
     "bound": "Bağlı · Devre Dışı",
     "unbound": "Bağlı Değil",
     "expires": "Bitiş: {{date}}",
