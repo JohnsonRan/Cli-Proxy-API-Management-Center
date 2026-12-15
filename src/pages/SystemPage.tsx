@@ -164,6 +164,7 @@ export function SystemPage() {
   const [requestLogTouched, setRequestLogTouched] = useState(false);
   const [requestLogSaving, setRequestLogSaving] = useState(false);
   const [checkingVersion, setCheckingVersion] = useState(false);
+  const [updatingPanel, setUpdatingPanel] = useState(false);
 
   const versionTapCount = useRef(0);
   const modelsRequestId = useRef(0);
@@ -382,6 +383,30 @@ export function SystemPage() {
     }
   }, [serverVersion, showNotification, t]);
 
+  const handlePanelUpdate = useCallback(async () => {
+    if (connectionStatus !== 'connected') {
+      showNotification(t('notification.connection_required'), 'warning');
+      return;
+    }
+    setUpdatingPanel(true);
+    try {
+      const resp = await versionApi.updatePanel();
+      if (resp.updated) {
+        showNotification(t('system_info.panel_update_success'), 'success');
+        setTimeout(() => {
+          window.location.reload();
+        }, 1500);
+      } else {
+        showNotification(t('system_info.panel_already_latest'), 'info');
+      }
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : typeof err === 'string' ? err : '';
+      showNotification(`${t('system_info.panel_update_failed')}${msg ? `: ${msg}` : ''}`, 'error');
+    } finally {
+      setUpdatingPanel(false);
+    }
+  }, [connectionStatus, showNotification, t]);
+
   useEffect(() => {
     fetchConfig().catch(() => {
       // ignore
@@ -440,15 +465,27 @@ export function SystemPage() {
             )}
           </div>
         </div>
-        <Button
-          type="button"
-          className={styles.update}
-          onClick={() => void handleVersionCheck()}
-          loading={checkingVersion}
-        >
-          {!checkingVersion && <IconRefreshCw size={14} />}
-          {t('system_info.version_check_button')}
-        </Button>
+        <div className={styles.headerActions}>
+          <Button
+            type="button"
+            variant="secondary"
+            className={styles.panelUpdate}
+            onClick={() => void handlePanelUpdate()}
+            loading={updatingPanel}
+          >
+            {!updatingPanel && <IconDownload size={14} />}
+            {t('system_info.update_panel_button')}
+          </Button>
+          <Button
+            type="button"
+            className={styles.update}
+            onClick={() => void handleVersionCheck()}
+            loading={checkingVersion}
+          >
+            {!checkingVersion && <IconRefreshCw size={14} />}
+            {t('system_info.version_check_button')}
+          </Button>
+        </div>
       </header>
 
       <section className={styles.panorama} data-reveal>

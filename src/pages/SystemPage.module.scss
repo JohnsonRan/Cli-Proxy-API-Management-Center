@@ -119,6 +119,22 @@
   color: var(--primary-contrast);
 }
 
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+// Same pill as the update check; the 1px secondary border replaces a pixel of padding so both
+// buttons keep one height.
+.header .panelUpdate:global(.btn) {
+  padding: 9px 17px;
+  border-radius: $radius-full;
+  font-size: 13.5px;
+  line-height: 1;
+}
+
 .panorama {
   position: relative;
   isolation: isolate;
