@@ -68,6 +68,8 @@ Re-run for [Upstream Sync run `46903261159`](https://github.com/JohnsonRan/Cli-P
 
 Re-run on 2026-12-03 for Upstream Sync run `47179163805`: [#513](https://github.com/router-for-me/Cli-Proxy-API-Management-Center/issues/513) remains closed as not planned, and searches found no equivalent dedicated client-key editor or `enable-websocket-upstream` switch in the upstream panel. Keep both patches. Upstream `2a595392` changes visual boolean decoding; when integrating `patch/extract-client-api-keys`, retain the new decoding without restoring `apiKeysText`, then update its dependent patch branches before rebuilding. The WebSocket patch's config UI test counts the downstream switch in addition to the upstream fields and still checks their placement and labels.
 
+Re-run on 2026-12-15 for [Upstream Sync run `49414610005`](https://github.com/JohnsonRan/Cli-Proxy-API-Management-Center/actions/runs/49414610005) against upstream `2f5ab0ed`. Upstream [`1fab033d`](https://github.com/router-for-me/Cli-Proxy-API-Management-Center/commit/1fab033d) and [`2f5ab0ed`](https://github.com/router-for-me/Cli-Proxy-API-Management-Center/commit/2f5ab0ed) rebuilt the system page: the version tiles became a compact panorama grid whose version entry is itself the seven-tap button, and the header carries the update check. Searches across open and closed issues and pull requests in both repositories for `update-panel`, `update panel`, `panel update`, `management.html update`, `更新面板`, `fingerprint` and `model fingerprint` found no on-demand panel update and no model detection upstream (the hits, such as [#139](https://github.com/router-for-me/Cli-Proxy-API-Management-Center/issues/139) and [#491](https://github.com/router-for-me/Cli-Proxy-API-Management-Center/issues/491), are unrelated and CLOSED), so both patches stay downstream. `patch/update-management-panel` merged `upstream/main` and moved its button into the header beside the update check, because nesting it in the version entry would put a button inside a button; `tests/updateManagementPanel.test.ts` now covers the endpoint and the placement. `2f5ab0ed` also renamed `nav.system_info` on the line after `nav.fingerprint` in five locales, so `patch/fingerprint-detector` merged `upstream/main` and kept both entries with upstream's new wording.
+
 ## Patch Branches
 
 1. **`patch/embeddings-and-rerank`**
@@ -133,9 +135,10 @@ Re-run on 2026-12-03 for Upstream Sync run `47179163805`: [#513](https://github.
    - **Goal**: Let the system page trigger an on-demand management panel asset update.
    - **Scope**:
      - Add `versionApi.updatePanel()` calling `POST /server/update-panel`.
-     - Add an "Update panel" button on the system page version tile.
+     - Add an "Update panel" button in the system page header, beside the update check.
      - Reload after a successful asset update. Already-latest and failure states use notifications.
      - Localize the button and result messages in all 7 locales.
+     - Cover the endpoint and the button placement in `tests/updateManagementPanel.test.ts`.
    - **Cross-repo**: Needs the core patch `patch/management-panel-update` (`POST /v8/management/server/update-panel`). Against upstream core the button reports a 404.
 
 8. **`patch/client-api-key-models`**
