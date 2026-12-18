@@ -151,9 +151,11 @@ describe('OpenAI-compatible model auto-discovery', () => {
 
   test('only OpenAI-compatible providers offer discovery; they now edit exclusions too', () => {
     const brands = Object.keys(PROVIDER_DESCRIPTORS) as ProviderBrand[];
-    expect(
-      brands.filter((brand) => PROVIDER_DESCRIPTORS[brand].supportsAutoDiscoverModels)
-    ).toEqual(['openaiCompatibility']);
+    for (const brand of brands) {
+      expect(PROVIDER_DESCRIPTORS[brand].supportsAutoDiscoverModels).toBe(
+        brand === 'openaiCompatibility'
+      );
+    }
     expect(PROVIDER_DESCRIPTORS.openaiCompatibility.supportsExcludedModels).toBe(true);
   });
 
