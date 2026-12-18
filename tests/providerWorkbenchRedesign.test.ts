@@ -200,7 +200,7 @@ describe('brand tabs', () => {
     expect(html).not.toContain('>0</span>');
     expect(html).not.toContain(en.providersPage.categories.quickFill);
     expect(html).not.toContain(en.providersPage.picker.moreQuickConnect);
-    expect(html).not.toMatch(/id="tab-(apikeyFun|fennoAI|qiniuCloud|aiCodeMirror)"/);
+    expect(html).not.toMatch(/id="tab-(apikeyFun|fennoAI|qiniuCloud|aiCodeMirror|modelGo)"/);
   });
 });
 
@@ -219,7 +219,7 @@ describe('provider picker', () => {
       for (const brand of ['gemini', 'kimi', 'openaiCompatibility'] as const) {
         expect(html).toContain(en.providersPage.providerNames[brand]);
       }
-      for (const brand of ['apikeyFun', 'fennoAI', 'qiniuCloud', 'aiCodeMirror'] as const) {
+      for (const brand of ['apikeyFun', 'fennoAI', 'qiniuCloud', 'aiCodeMirror', 'modelGo'] as const) {
         expect(html).not.toContain(en.providersPage.providerNames[brand]);
       }
       expect(html).not.toContain(en.providersPage.picker.featured);

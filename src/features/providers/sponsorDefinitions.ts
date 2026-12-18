@@ -31,6 +31,7 @@ import {
   getAiCodeMirrorProtocolUrls,
   resolveAiCodeMirrorBaseUrl,
 } from './aiCodeMirror';
+import { modelGoDefinition } from './modelGo';
 import {
   KIMI_BASE_URL_OPTIONS,
   KIMI_DISPLAY_NAME,
@@ -128,6 +129,7 @@ const SPONSOR_DEFINITIONS: Record<SponsorProviderBrand, SponsorProviderDefinitio
     resolveBaseUrl: resolveAiCodeMirrorBaseUrl,
     getProtocolUrls: getAiCodeMirrorProtocolUrls,
   },
+  modelGo: modelGoDefinition,
   kimi: {
     brand: 'kimi',
     displayName: KIMI_DISPLAY_NAME,
@@ -147,6 +149,7 @@ export const isMultiProtocolSponsorBrand = (brand: ProviderBrand): brand is Spon
   brand === 'fennoAI' ||
   brand === 'qiniuCloud' ||
   brand === 'aiCodeMirror' ||
+  brand === 'modelGo' ||
   brand === 'kimi';
 
 export type SponsorAggregationConflict = 'multiple-configs' | 'multiple-openai-keys';

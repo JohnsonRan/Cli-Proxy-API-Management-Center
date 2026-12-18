@@ -20,7 +20,7 @@ import {
 import { buildProviderGroups } from '@/features/providers/useProviderWorkbench';
 import type { Config } from '@/types';
 
-const PROMOTIONAL_BRANDS = ['apikeyFun', 'fennoAI', 'qiniuCloud', 'aiCodeMirror'] as const;
+const PROMOTIONAL_BRANDS = ['apikeyFun', 'fennoAI', 'qiniuCloud', 'aiCodeMirror', 'modelGo'] as const;
 const AFFILIATE_PATTERN = /[?&](aff|invitecode|invite_code|ref|referral)=/i;
 
 const noop = () => {};
@@ -72,6 +72,7 @@ describe('downstream carries no promotions', () => {
       'https://api.fenno.ai',
       'https://api.qnaigc.com',
       'https://api.aicodemirror.ai',
+      'https://api.modelgo.ai',
     ];
     const keys = endpoints.map((baseUrl) => ({ apiKey: `test-${baseUrl}`, baseUrl }));
     const config: Config = {
